@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/customer.css">
+</head>
+<body>
+  <nav class="navbar">
+    <span class="nav-brand">🛒 ShopApp</span>
+    <div class="nav-links">
+      <a href="shop.html">Shop</a>
+      <a href="cart.html" class="active">Cart <span id="cart-count" class="cart-badge">0</span></a>
+      <a href="orders.html">My Orders</a>
+    </div>
+    <div class="nav-right">
+      <span id="user-email"></span>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+  <main class="customer-main">
+    <h2>Your Cart</h2>
+    <!-- CART ITEMS -->
+    <div id="cart-items">
+      <p class="loading">Loading cart...</p>
+    </div>
+    <!-- CART SUMMARY -->
+    <div id="cart-summary" class="cart-summary hidden">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="subtotal">₹0</span>
+      </div>
+      <div class="summary-row total-row">
+        <span>Total</span>
+        <span id="total">₹0</span>
+      </div>
+      <div class="payment-options">
+        <p><strong>Payment Method</strong></p>
+        <label>
+          <input type="radio" name="payment" value="cash" checked onchange="updatePaymentInfo()">
+          Cash
+        </label>
+        <label>
+          <input type="radio" name="payment" value="credit" onchange="updatePaymentInfo()">
+          Credit
+        </label>
+        <p id="credit-info" class="credit-info hidden"></p>
+      </div>
+      <button class="btn-primary btn-full" onclick="checkout()">Place Order</button>
+      <a href="shop.html" class="btn-secondary btn-full" style="text-align:center; display:block; margin-top:0.5rem;">Continue Shopping</a>
+    </div>
+    <div id="cart-empty" class="hidden" style="text-align:center; padding:3rem;">
+      <p style="font-size:1.2rem;">Your cart is empty</p>
+      <a href="shop.html" class="btn-primary" style="margin-top:1rem; display:inline-block;">Go Shopping</a>
+    </div>
+  </main>
+  <!-- BILL MODAL (shown after successful order) -->
+  <div class="modal-overlay hidden" id="bill-modal">
+    <div class="modal bill-modal">
+      <h3>🎉 Order Placed!</h3>
+      <div id="bill-content"></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="printBill()">🖨 Print Bill</button>
+        <button class="btn-primary" onclick="closeBillModal()">Done</button>
+      </div>
+    </div>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/customer/cart.js"></script>
+</body>
+</html>

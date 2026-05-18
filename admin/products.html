@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Products</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <nav class="navbar">
+    <span class="nav-brand">🛒 ShopApp Admin</span>
+    <div class="nav-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="customers.html">Customers</a>
+      <a href="reports.html">Reports</a>
+    </div>
+    <div class="nav-right">
+      <span id="admin-email"></span>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+  <main class="admin-main">
+    <div class="page-header">
+      <h2>Products</h2>
+      <button class="btn-primary" onclick="openAddModal()">+ Add Product</button>
+    </div>
+    <!-- SEARCH -->
+    <div class="search-bar">
+      <input type="text" id="product-search" placeholder="Search products..." oninput="searchProducts()">
+      <select id="category-filter" onchange="searchProducts()">
+        <option value="">All Categories</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Clothing">Clothing</option>
+        <option value="Food">Food</option>
+        <option value="Books">Books</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+    <!-- PRODUCTS TABLE -->
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="products-tbody">
+          <tr><td colspan="7" class="loading">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- PAGINATION -->
+    <div class="pagination">
+      <button id="prev-btn" onclick="prevPage()" disabled>← Prev</button>
+      <span id="page-info">Page 1</span>
+      <button id="next-btn" onclick="nextPage()">Next →</button>
+    </div>
+  </main>
+  <!-- ADD / EDIT MODAL -->
+  <div class="modal-overlay hidden" id="product-modal">
+    <div class="modal">
+      <h3 id="modal-title">Add Product</h3>
+      <input type="hidden" id="product-id">
+      <input type="text" id="product-name" placeholder="Product Name" class="auth-input">
+      <select id="product-category" class="auth-input">
+        <option value="">Select Category</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Clothing">Clothing</option>
+        <option value="Food">Food</option>
+        <option value="Books">Books</option>
+        <option value="Other">Other</option>
+      </select>
+      <input type="number" id="product-price" placeholder="Price (₹)" class="auth-input" min="0">
+      <input type="number" id="product-stock" placeholder="Stock quantity" class="auth-input" min="0">
+      <input type="url" id="product-image" placeholder="Image URL" class="auth-input">
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+        <button class="btn-primary" onclick="saveProduct()">Save</button>
+      </div>
+    </div>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin/products.js"></script>
+</body>
+</html>
